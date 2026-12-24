@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergio Vega Retuerto · Sergio en datos</title>
+<meta name="claude:search" content="Web personal de un estudiante de Ingeniería y Sistemas de Datos con estética de revista: portada, CV infográfico con cifras y línea temporal, sobre mí, videocurrículum, CV descargable, proyectos, blog y contacto. Portfolio o sitio de marca personal en tonos papel, tinta y verde.">
+<meta name="description" content="Sergio Vega Retuerto, estudiante de Ingeniería y Sistemas de Datos en la UPM. Análisis de datos, estadística y fútbol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300..700;1,300..700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Sergio en datos</a>
+    <nav class="nav">
+      <a href="#datos">En datos</a>
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#video">Vídeo</a>
+      <a href="#cv">CV</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#blog">Blog</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- PORTADA -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="edition"><span>Edición permanente</span><span>Madrid · desde 2024</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>Datos hay de&nbsp;sobra.</h1>
+        <p class="lead">El problema es saber qué hacer con ellos. Soy Sergio, estudio Ingeniería y Sistemas de Datos y quiero dedicarme a convertir datos en <i>decisiones</i>.</p>
+        <div class="byline"><b>Sergio Vega Retuerto</b><span>Ingeniería y Sistemas de Datos · ETSIT-UPM</span><span>Análisis de datos · Estadística · Fútbol</span></div>
+      </div>
+      <img class="portrait" src="assets/foto.jpg" alt="Retrato de Sergio Vega Retuerto">
+    </div>
+  </div>
+</section>
+
+<!-- SERGIO EN DATOS: CV INFOGRÁFICO -->
+<section class="block" id="datos">
+  <div class="wrap">
+    <p class="kicker">CV infográfico</p>
+    <h2>Sergio, <i>en datos</i></h2>
+    <p class="lead">Si me miráis como un conjunto de datos, salen cosas así. Detrás de cada cifra hay algo que he aprendido.</p>
+
+    <div class="figures reveal">
+      <div class="fig"><p class="n">3</p><p class="l">trabajos compaginados con la carrera desde 2024</p></div>
+      <div class="fig"><p class="n teal">+20</p><p class="l">eventos y bodas como camarero: logística en tiempo real</p></div>
+      <div class="fig"><p class="n">2</p><p class="l">alumnos de la ESO a los que he dado clases de Matemáticas y Física</p></div>
+      <div class="fig"><p class="n">13</p><p class="l">alevines que entreno cada martes y jueves en la UD Arganzuela</p></div>
+      <div class="fig"><p class="n">3.º</p><p class="l">curso del Grado en Ingeniería y Sistemas de Datos (UPM)</p></div>
+      <div class="fig"><p class="n teal">C1</p><p class="l">resultado de inglés en el examen B2 First de Cambridge</p></div>
+    </div>
+
+    <!-- Línea temporal: 2024 a 2026, posiciones en % del periodo (36 meses) -->
+    <div class="timeline reveal">
+      <div class="tl-head"><span></span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="tl-row"><span class="who">Grado en GISD</span><div class="tl-track"><div class="tl-grid"><span></span><span></span><span></span></div><div class="tl-bar teal open" style="left:22.2%;width:76%;color:#1F6F66"></div></div></div>
+      <div class="tl-row"><span class="who">Camarero de eventos</span><div class="tl-track"><div class="tl-grid"><span></span><span></span><span></span></div><div class="tl-bar open" style="left:2.8%;width:95.4%;color:#1E1D1B"></div></div></div>
+      <div class="tl-row"><span class="who">Profesor particular</span><div class="tl-track"><div class="tl-grid"><span></span><span></span><span></span></div><div class="tl-bar" style="left:22.2%;width:29.2%"></div></div></div>
+      <div class="tl-row"><span class="who">Monitor de campamento</span><div class="tl-track"><div class="tl-grid"><span></span><span></span><span></span></div><div class="tl-bar" style="left:50%;width:5.6%"></div></div></div>
+      <div class="tl-row"><span class="who">Entrenador alevín · UDA</span><div class="tl-track"><div class="tl-grid"><span></span><span></span><span></span></div><div class="tl-bar teal open" style="left:66.7%;width:31.5%;color:#1F6F66"></div></div></div>
+      <p class="tl-note">Cada barra va de la fecha de inicio a la de fin; la flecha indica que sigue en curso. En verde, lo relacionado con datos y fútbol.</p>
+    </div>
+
+    <!-- Herramientas: dónde las he usado (sin porcentajes inventados) -->
+    <div class="tools reveal">
+      <div class="tool"><span class="name">Python</span><div class="tags"><span class="tag">Probabilidad y Señales Aleatorias</span><span class="tag">Bases de Datos No Relacionales</span><span class="tag c">Proyecto UD Arganzuela</span></div></div>
+      <div class="tool"><span class="name">SQL</span><div class="tags"><span class="tag">Bases de datos relacionales</span></div></div>
+      <div class="tool"><span class="name">MongoDB</span><div class="tags"><span class="tag">mongosh y agregaciones</span><span class="tag">PyMongo · MongoEngine</span><span class="tag">Aplicación con Flask</span></div></div>
+      <div class="tool"><span class="name">RDF · SPARQL</span><div class="tags"><span class="tag">Datos enlazados en Jupyter</span></div></div>
+      <div class="tool"><span class="name">Power BI</span><div class="tags"><span class="tag">Visualización de datos</span></div></div>
+      <div class="tool"><span class="name">Estadística</span><div class="tags"><span class="tag">Probabilidad y Señales Aleatorias</span><span class="tag">Métodos Numéricos</span><span class="tag c">Blog: goles esperados</span></div></div>
+      <div class="tool"><span class="name">HTML · CSS</span><div class="tags"><span class="tag">Web de una estación de esquí</span><span class="tag c">Esta web</span></div></div>
+      <div class="legend"><span><span class="tag">Asignatura</span> en la carrera</span><span><span class="tag c">Propio</span> proyecto o blog</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE MÍ -->
+<section class="block alt" id="sobre-mi">
+  <div class="wrap">
+    <p class="kicker">Sobre mí</p>
+    <h2>Matemáticas, código y <i>un balón</i></h2>
+    <div class="about reveal">
+      <div>
+        <p>Desde pequeño me han gustado las matemáticas: ese momento en el que un problema que parecía imposible se resuelve con un razonamiento limpio. Con los años se sumó la informática, y descubrí que programar era la forma de convertir esas ideas en algo que funciona de verdad.</p>
+        <p>Cuando tuve que elegir carrera, Ingeniería y Sistemas de Datos juntaba las dos cosas. Y una tercera: el fútbol. Siempre me ha fascinado lo que hay detrás de un resultado, por qué gana un equipo o qué dicen los números de un jugador. Los datos eran el punto de encuentro de todo lo que me gustaba.</p>
+        <p>El deporte ha estado siempre en mi vida. He jugado sobre todo al fútbol y, por puro gusto, también al tenis, al baloncesto y al atletismo, aunque sin estar federado.</p>
+        <div class="sports"><span class="tag">Fútbol</span><span class="tag">Tenis</span><span class="tag">Baloncesto</span><span class="tag">Atletismo</span></div>
+      </div>
+      <div>
+        <p class="pull">«Datos hay de sobra. Lo que falta es saber qué hacer con ellos.»</p>
+        <p>Hoy sigo en el fútbol desde el otro lado: entreno a un equipo alevín de la Unión Deportiva Arganzuela. Trece niños de diez años te enseñan paciencia como ninguna asignatura, y siempre que puedo analizo los partidos con los datos que tengo a mano.</p>
+        <p>A la vez trabajo como camarero en bodas y eventos, donde he aprendido a decidir rápido y en equipo, y he dado clases particulares, donde descubrí que explicar bien algo complejo es casi tan importante como saber hacerlo.</p>
+        <p>Ahora busco mis primeras prácticas o un trabajo en análisis o ingeniería de datos: un sitio donde esté a gusto, pueda aprender y, sobre todo, aportar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOCURRÍCULUM -->
+<section class="block night" id="video">
+  <div class="wrap">
+    <p class="kicker">Videocurrículum</p>
+    <h2>En 90 segundos</h2>
+    <div class="video reveal">
+      <iframe src="https://drive.google.com/file/d/1Jv9xWGp8ANdAPdw9uyHCDwn_6lMqScUD/preview" allow="autoplay; fullscreen" allowfullscreen title="Videocurrículum de Sergio Vega Retuerto"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CV -->
+<section class="block" id="cv">
+  <div class="wrap two">
+    <div>
+      <p class="kicker">Currículum</p>
+      <h2>El CV, en una página</h2>
+      <p class="lead">Formación, experiencia, proyectos y herramientas, en el formato clásico para descargar e imprimir.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding-top:24px">
+      <a class="btn" href="cv/VEGA%20RETUERTO%20SERGIO.pdf" download>Descargar CV (PDF)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/sergio-vega-retuerto/" target="_blank" rel="noopener">Ver perfil de LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS -->
+<section class="block alt" id="proyectos">
+  <div class="wrap">
+    <p class="kicker">Proyectos</p>
+    <h2>Lo que he hecho y <i>lo que viene</i></h2>
+    <div class="proj featured reveal">
+      <div>
+        <h3>Análisis de datos para el primer equipo de la UD Arganzuela</h3>
+        <p>Mi primer proyecto como analista de datos en el fútbol. La idea es usar las grabaciones de las cámaras Veo del club y la herramienta de código abierto <a href="https://github.com/Sujar-Henry/pitch-replay" target="_blank" rel="noopener">pitch-replay</a> (de Sujar Henry) para convertir los partidos en datos de posición. Con ellos quiero medir la forma del equipo, la altura de la línea defensiva y el control del espacio, y preparar un informe útil para el cuerpo técnico.</p>
+      </div>
+      <p class="status">En preparación</p>
+    </div>
+    <div class="projects">
+      <div class="proj reveal"><span class="when">2026</span><div><h3>Aplicación web sobre MongoDB</h3><p>Modelado de datos en JSON Schema y XML Schema, consultas y agregaciones, y una aplicación con Flask y MongoEngine que integra consultas SPARQL. Bases de Datos No Relacionales.</p></div><p class="status">Académico</p></div>
+      <div class="proj reveal"><span class="when">2026</span><div><h3>Análisis de señales aleatorias en Python</h3><p>Simulación y análisis estadístico de variables y señales aleatorias: generación de muestras, estimación de parámetros y representación de resultados. Probabilidad y Señales Aleatorias.</p></div><p class="status">Académico</p></div>
+      <div class="proj reveal"><span class="when">2025</span><div><h3>Web de una estación de esquí</h3><p>Diseño y maquetación individual de una web con HTML y CSS. Tecnologías Web.</p></div><p class="status">Académico</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="block" id="blog">
+  <div class="wrap">
+    <p class="kicker">Blog</p>
+    <h2>Notas sobre <i>datos</i></h2>
+    <a class="post-card reveal" href="blog/goles-esperados.html">
+      <div>
+        <p class="kicker">Estadística · Fútbol</p>
+        <h3>Goles esperados: lo que el marcador no cuenta</h3>
+        <p>Qué son los goles esperados (xG), por qué se han vuelto imprescindibles en el análisis de fútbol y cómo se construye un modelo sencillo con Python y datos abiertos.</p>
+        <p class="meta">Diciembre de 2026 · 6 min de lectura</p>
+      </div>
+      <p class="big">xG</p>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="block night" id="contacto">
+  <div class="wrap contact">
+    <div>
+      <p class="kicker">Contacto</p>
+      <h2>¿Hablamos?</h2>
+      <p class="lead" style="margin-top:20px">Si trabajas con datos o crees que puedo encajar en tu equipo, escríbeme.</p>
+    </div>
+    <ul class="links">
+      <li><a href="mailto:svegaret@gmail.com"><span>Correo</span><span>svegaret@gmail.com</span></a></li>
+      <li><a href="https://www.linkedin.com/in/sergio-vega-retuerto/" target="_blank" rel="noopener"><span>LinkedIn</span><span>sergio-vega-retuerto</span></a></li>
+      <li><a href="https://github.com/sergiovegaretuerto" target="_blank" rel="noopener"><span>GitHub</span><span>sergiovegaretuerto</span></a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap"><span>© <span id="y">2026</span> Sergio Vega Retuerto</span><span>Hecho a mano con HTML y CSS · Madrid</span></div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  try {
+    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } catch (e) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')); }
+</script>
+</body>
+</html>
