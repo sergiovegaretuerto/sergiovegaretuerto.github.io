@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goles esperados: lo que el marcador no cuenta · Sergio en datos</title>
+<meta name="description" content="Qué son los goles esperados (xG) y cómo se construye un modelo sencillo con Python y datos abiertos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300..700;1,300..700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap"><a class="brand" href="../index.html">Sergio en datos</a><nav class="nav"><a href="../index.html#sobre-mi">Sobre mí</a><a href="../index.html#proyectos">Proyectos</a><a href="../index.html#blog">Blog</a><a href="../index.html#contacto">Contacto</a></nav></div></header>
+<main class="article">
+<p class="kicker">Blog · Estadística · Fútbol</p>
+<h1>Goles esperados: lo que el marcador no cuenta</h1>
+<p class="lead">Un partido puede acabar 1-0 y que el equipo que ha perdido haya merecido ganar. Los goles esperados son la forma que tiene el análisis de datos de medir ese «merecer».</p>
+<div class="meta"><span>Sergio Vega Retuerto</span><span>Diciembre de 2026 · 6 min de lectura</span></div>
+
+<p>Entreno a un equipo alevín y, después de cada partido, siempre hay una conversación que se repite: «Hemos tenido ocasiones de sobra, pero no ha entrado». El resultado dice una cosa y la sensación dice otra. En el fútbol profesional, esa sensación ya tiene un número: los <b>goles esperados</b>, o <b>xG</b> (del inglés <i>expected goals</i>).</p>
+
+<h2>La idea en una frase</h2>
+<p>El xG de un disparo es la <b>probabilidad de que ese disparo acabe en gol</b>, calculada a partir de miles de disparos parecidos que ya ocurrieron. Si de cada 100 tiros desde un sitio concreto, en una situación parecida, entran 25, ese tiro vale 0,25 xG.</p>
+<p>Sumando el xG de todos los disparos de un equipo se obtienen sus goles esperados en el partido. Un equipo que termina con 2,4 xG y marca un gol ha tenido ocasiones para bastante más; uno que marca tres goles con 0,8 xG ha sido muy eficaz, o ha tenido suerte.</p>
+
+<blockquote>El marcador cuenta lo que pasó. Los goles esperados cuentan lo que, de media, debería haber pasado.</blockquote>
+
+<h2>¿De qué depende la probabilidad?</h2>
+<p>Los modelos de xG aprenden de datos históricos qué características hacen que un disparo sea más o menos peligroso. Las más importantes son:</p>
+<ul>
+<li><b>La distancia a la portería.</b> Cuanto más lejos, menos probable.</li>
+<li><b>El ángulo de tiro.</b> No es lo mismo disparar desde el centro que desde la línea de fondo, aunque la distancia sea parecida.</li>
+<li><b>La parte del cuerpo.</b> Un remate de cabeza suele valer menos que uno con el pie desde el mismo punto.</li>
+<li><b>El tipo de jugada.</b> Juego abierto, córner, falta directa o penalti. Un penalti, según el modelo, ronda los 0,75–0,8 xG.</li>
+<li><b>El contexto</b>, en los modelos más completos: la posición del portero y de los defensas, o si el pase previo fue un centro o un pase al hueco.</li>
+</ul>
+
+<figure>
+<svg viewBox="0 0 720 400" role="img" aria-label="Medio campo visto desde arriba con disparos de ejemplo; los disparos más cercanos y centrados tienen más probabilidad de gol" style="width:100%;height:auto;background:#EAE3D6">
+<rect x="20" y="20" width="680" height="360" stroke="#1E1D1B" stroke-width="2" fill="none"/>
+<rect x="158.4" y="20" width="403.2" height="165.0" stroke="#1E1D1B" stroke-width="2" fill="none"/>
+<rect x="268.4" y="20" width="183.2" height="55.0" stroke="#1E1D1B" stroke-width="2" fill="none"/>
+<line x1="323.4" y1="20" x2="396.6" y2="20" stroke="#1F6F66" stroke-width="8"/>
+<circle cx="360.0" cy="130" r="3" fill="#1E1D1B"/>
+<path d="M 286.9 185.0 A 91.5 91.5 0 0 0 433.1 185.0" stroke="#1E1D1B" stroke-width="2" fill="none"/>
+<circle cx="360.0" cy="80.0" r="30.6" fill="#1F6F66" fill-opacity="0.59" stroke="#1F6F66" stroke-width="2"/>
+<text x="396.6" y="86.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.57</text>
+<circle cx="360.0" cy="130.0" r="18.2" fill="#1F6F66" fill-opacity="0.40" stroke="#1F6F66" stroke-width="2"/>
+<text x="384.2" y="136.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.26</text>
+<circle cx="360.0" cy="220.0" r="10.6" fill="#1F6F66" fill-opacity="0.29" stroke="#1F6F66" stroke-width="2"/>
+<text x="376.6" y="226.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.07</text>
+<circle cx="360.0" cy="300.0" r="8.8" fill="#1F6F66" fill-opacity="0.26" stroke="#1F6F66" stroke-width="2"/>
+<text x="374.8" y="306.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.02</text>
+<circle cx="270.0" cy="110.0" r="14.6" fill="#1F6F66" fill-opacity="0.35" stroke="#1F6F66" stroke-width="2"/>
+<text x="290.6" y="116.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.16</text>
+<circle cx="460.0" cy="160.0" r="11.6" fill="#1F6F66" fill-opacity="0.30" stroke="#1F6F66" stroke-width="2"/>
+<text x="477.6" y="166.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.09</text>
+<circle cx="200.0" cy="240.0" r="8.9" fill="#1F6F66" fill-opacity="0.26" stroke="#1F6F66" stroke-width="2"/>
+<text x="214.9" y="246.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.02</text>
+<circle cx="540.0" cy="80.0" r="10.1" fill="#1F6F66" fill-opacity="0.28" stroke="#1F6F66" stroke-width="2"/>
+<text x="556.1" y="86.0" font-family="DM Sans, Arial" font-size="17" fill="#1E1D1B">0.05</text>
+</svg>
+<figcaption>Disparos de ejemplo sobre medio campo. El tamaño y la intensidad del círculo indican la probabilidad de gol. Los valores salen de un modelo de juguete con solo distancia y ángulo, no de datos reales.</figcaption>
+</figure>
+
+<h2>El modelo más sencillo: una regresión logística</h2>
+<p>Como queremos una probabilidad, un valor entre 0 y 1, el punto de partida clásico es la <b>regresión logística</b>. Combina las características del disparo en un número y lo pasa por una función que siempre devuelve algo entre 0 y 1:</p>
+<p class="formula">P(gol) = 1 / (1 + e<sup>−(β₀ + β₁·distancia + β₂·ángulo)</sup>)</p>
+<p>Los coeficientes β se aprenden con los datos. Al entrenar, el modelo descubre que β₁ es negativo (más distancia, menos probabilidad) y β₂ positivo (más ángulo, más probabilidad). Es exactamente el tipo de estadística que vemos en la carrera, aplicada a algo que se entiende viendo un partido.</p>
+
+<h2>Cómo probarlo con datos abiertos</h2>
+<p>La empresa StatsBomb publica gratis datos de eventos de algunas competiciones completas. Con su librería de Python, <code>statsbombpy</code>, y <code>scikit-learn</code>, un primer modelo cabe en pocas líneas:</p>
+<pre><code>from statsbombpy import sb
+import numpy as np
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+
+# Todos los partidos de la Eurocopa 2020 (datos abiertos de StatsBomb)
+partidos = sb.matches(competition_id=55, season_id=43)
+tiros = pd.concat(
+    sb.events(match_id=m, split=True)["shots"] for m in partidos.match_id
+)
+tiros = tiros[tiros.shot_type == "Open Play"]   # solo juego abierto
+
+# StatsBomb usa un campo de 120 x 80 con la portería en x = 120, entre y = 36 e y = 44
+x = tiros.location.str[0]
+y = tiros.location.str[1]
+tiros["distancia"] = np.hypot(120 - x, 40 - y)
+tiros["angulo"] = np.abs(np.arctan2(44 - y, 120 - x) - np.arctan2(36 - y, 120 - x))
+tiros["gol"] = (tiros.shot_outcome == "Goal").astype(int)
+
+X = tiros[["distancia", "angulo"]]
+modelo = LogisticRegression().fit(X, tiros["gol"])
+tiros["mi_xg"] = modelo.predict_proba(X)[:, 1]
+
+# Comparar con el xG profesional que trae el propio dataset
+print(tiros[["mi_xg", "shot_statsbomb_xg"]].corr())</code></pre>
+<p>Con solo dos variables, un modelo así ya se parece bastante al profesional. Lo interesante viene después: añadir la parte del cuerpo, el tipo de pase previo o la presión de los defensas, y comprobar cuánto mejora.</p>
+
+<h2>Lo que el xG no dice</h2>
+<p>Conviene no convertir el xG en una verdad absoluta:</p>
+<ul>
+<li><b>Mide ocasiones, no talento.</b> Un delantero que marca más de lo que dice su xG año tras año probablemente define mejor que la media, y el modelo no lo sabe.</li>
+<li><b>Solo cuenta lo que acaba en disparo.</b> Una jugada brillante que termina sin tiro vale cero xG.</li>
+<li><b>En un solo partido hay mucho azar.</b> Funciona mejor cuantos más partidos se suman.</li>
+</ul>
+
+<h2>Por qué me interesa</h2>
+<p>Los goles esperados resumen muy bien lo que me gusta de esta carrera: coger algo que todo el mundo ve, un disparo, y encontrar en los datos una forma más justa de medirlo. El siguiente paso que quiero dar es pasar de los eventos (disparos, pases) a los <b>datos de posición</b>: dónde está cada jugador en cada momento. Es lo que estoy preparando con los vídeos del primer equipo de mi club.</p>
+
+<p class="note">Notas: los valores de la figura son ilustrativos. Los datos abiertos de StatsBomb tienen sus propias condiciones de uso, que conviene leer antes de publicar análisis con ellos.<br><a href="../index.html#blog">← Volver a la web</a></p>
+</main>
+<footer><div class="wrap"><span>© 2026 Sergio Vega Retuerto</span><span>Sergio en datos</span></div></footer>
+</body>
+</html>
